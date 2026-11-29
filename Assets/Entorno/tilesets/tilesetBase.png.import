@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://broci3hfjmsih"
-path="res://.godot/imported/npcEspecial.png-e95472e48170b7eda3ce164930812a73.ctex"
+uid="uid://d0p5olklc3ta8"
+path="res://.godot/imported/tilesetBase.png-55b38796e050e02ebec5f84e48d3f407.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/player/npcEspecial.png"
-dest_files=["res://.godot/imported/npcEspecial.png-e95472e48170b7eda3ce164930812a73.ctex"]
+source_file="res://Assets/Entorno/tilesets/tilesetBase.png"
+dest_files=["res://.godot/imported/tilesetBase.png-55b38796e050e02ebec5f84e48d3f407.ctex"]
 
 [params]
 

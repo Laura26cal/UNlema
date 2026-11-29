@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckeqy15w8uvk4"
-path="res://.godot/imported/BarraSospecha_Borde.png-0adc9d5b8cf0775a4e48a5642e215a37.ctex"
+uid="uid://0uy2dquba05"
+path="res://.godot/imported/tileset Objetos.png-06a670670a0a84557b9a34faabed95f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/BarraSospecha_Borde.png"
-dest_files=["res://.godot/imported/BarraSospecha_Borde.png-0adc9d5b8cf0775a4e48a5642e215a37.ctex"]
+source_file="res://Assets/Entorno/tilesets/tileset Objetos.png"
+dest_files=["res://.godot/imported/tileset Objetos.png-06a670670a0a84557b9a34faabed95f0.ctex"]
 
 [params]
 

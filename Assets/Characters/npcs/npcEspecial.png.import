@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxbkwxphwufi5"
-path="res://.godot/imported/libreta.png-5081d2645b2b6017fbe370ff201ea2ae.ctex"
+uid="uid://broci3hfjmsih"
+path="res://.godot/imported/npcEspecial.png-ed5a68b96f2d928f6a6c10a614632326.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/libreta.png"
-dest_files=["res://.godot/imported/libreta.png-5081d2645b2b6017fbe370ff201ea2ae.ctex"]
+source_file="res://Assets/Characters/npcs/npcEspecial.png"
+dest_files=["res://.godot/imported/npcEspecial.png-ed5a68b96f2d928f6a6c10a614632326.ctex"]
 
 [params]
 
