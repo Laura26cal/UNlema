@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @onready var dialogue_panel = $DialogueLayer/DialogueUI/DialoguePanel
@@ -14,16 +13,16 @@ var dialogue_lines: Array[String] = []
 
 
 func _ready() -> void:
-
 	dialogue_panel.hide()
 
-	# Conectar automáticamente todos los NPC de la sala
+	# Buscar todos los NPC de esta escena y conectar sus señales.
 	var npcs = get_tree().get_nodes_in_group("npcs")
 
 	for npc in npcs:
-		npc.iniciar_conversacion.connect(_on_npc_iniciar_conversacion)
+		if not npc.iniciar_conversacion.is_connected(_on_npc_iniciar_conversacion):
+			npc.iniciar_conversacion.connect(_on_npc_iniciar_conversacion)
 
-	# Gestionar punto de entrada a la sala
+	# Ubicar al jugador en el punto de entrada correspondiente.
 	if get_tree().has_meta("punto_entrada"):
 		var nombre_punto: String = get_tree().get_meta("punto_entrada")
 		get_tree().remove_meta("punto_entrada")
@@ -34,58 +33,46 @@ func _ready() -> void:
 			$Player.global_position = marcador.global_position
 
 
-func _on_npc_iniciar_conversacion(npc):
-
+func _on_npc_iniciar_conversacion(npc) -> void:
 	if dialogue_active:
 		return
 
 	current_npc = npc
-	dialogue_active = true
+	dialogue_lines = npc.dialogos
 	dialogue_index = 0
 
-	# Obtener información del NPC
-	dialogue_lines = npc.dialogos
-	name_label.text = npc.nombre_npc
+	if dialogue_lines.is_empty():
+		return
 
+	dialogue_active = true
+	name_label.text = npc.nombre_npc
 	continue_label.text = "Presiona E para continuar"
 
 	dialogue_panel.show()
-
-	if dialogue_lines.is_empty():
-		finalizar_dialogo()
-		return
-
 	mostrar_dialogo()
 
 
-func mostrar_dialogo():
-
+func mostrar_dialogo() -> void:
 	dialogue_text.text = dialogue_lines[dialogue_index]
 
 
-func avanzar_dialogo():
-	print(dialogue_index)
+func avanzar_dialogo() -> void:
+	dialogue_index += 1
 
 	if dialogue_index < dialogue_lines.size():
 		mostrar_dialogo()
-		
-		dialogue_index += 1
 	else:
 		finalizar_dialogo()
 
 
-func finalizar_dialogo():
-	dialogue_index = 0
-
+func finalizar_dialogo() -> void:
 	dialogue_active = false
 	dialogue_panel.hide()
-
 	current_npc = null
 	dialogue_lines.clear()
 
 
-func _unhandled_input(event):
-
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and dialogue_active:
-		get_viewport().set_input_as_handled()
 		avanzar_dialogo()
+		get_viewport().set_input_as_handled()

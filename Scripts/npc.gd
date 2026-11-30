@@ -35,4 +35,5 @@ func _on_body_exited(body):
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") and jugador_cerca != null:
 		iniciar_conversacion.emit(self)
+		get_viewport().set_input_as_handled()
 		

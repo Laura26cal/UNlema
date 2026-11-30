@@ -115,7 +115,7 @@ scale = Vector2(0.99999976, 0.99999976)
 [node name="NPC_entrevistador" parent="." unique_id=1619910398 instance=ExtResource("7_j7iiw")]
 position = Vector2(256.4, 222.4)
 nombre_npc = "Entrevistador"
-dialogos = Array[String](["Buenos días, tome asiento."])
+dialogos = Array[String](["Buenos días, tome asiento.", "Mi nombre es Arthur, la entrevistá constará de 3 preguntas y dependiendo de la valoración que obtengas, pododrás ser contratado."])
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=413604497]
 
