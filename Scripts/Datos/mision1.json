@@ -1,0 +1,18 @@
+{
+  "cartel": [
+	{"id": "cartel_mision", "zona": "mision", "titulo": "Misión de la organización", "texto": "Nuestra misión en impactar positivamente en la sociedad mediante la implementación de soluciones innovadoras en el área de la tecnología", "valor": 2},
+	{"id": "cartel_valores", "zona": "valores", "titulo": "Valores de la organización", "texto": "Valoramos positivamente a quienes demuestran empatía por las necesidades de los demás, demuestren una actitud positiva constante hacia el aprendizaje y comuniquen con transparencia cada decisión que toman desde una perspectiva crítica", "valor": 1},
+	{"id": "cartel_cumpleanos", "zona": "cumpleanos", "titulo": "Cumpleaños", "texto": "¡Celebremos la vida juntos! Todxs son parte de algo extraordinario. Queremos celebrar un año más de experiencias y aprendizajes. ¡Feliz cumpleaños a los compañeros María, Jose y a nuestro líder Mateo!", "valor": 0},
+	{"id": "cartel_bicicleta", "zona": "bicicleta", "titulo": "Se vende bicicleta", "texto": "Se vende bicicleta en excelente estado, ideal para movilizarte al trabajo de manera rápida, práctica y económica. Excelente funcionamiento. Cómoda y fácil de manejar. Ideal para trayectos diarios.", "valor": 0}
+  ],
+  "folleto": [
+	{"id": "folleto_ruta", "zona": "ruta", "titulo": "Ruta", "texto": "PENDIENTE: texto de la ruta donde opera la organización", "valor": 1},
+	{"id": "folleto_horario", "zona": "horario", "titulo": "Atención y turnos", "texto": "Dos turnos laborales, de lunes a viernes: mañana de 7:00 a. m. a 3:00 p. m. y tarde de 1:00 p. m. a 9:00 p. m. Atención al público de 7:00 a. m. a 9:00 p. m.", "valor": 0},
+	{"id": "folleto_beneficios", "zona": "beneficios", "titulo": "Descuentos", "texto": "Podrás disfrutar de descuentos exclusivos en el gimnasio del edificio, facilitando el acceso a espacios de actividad física y cuidado personal, tarifas preferenciales incluidas en la cafetería adicionalmente", "valor": 0}
+  ],
+  "noticia": [
+	{"id": "noticia_inversion", "zona": "inversion", "titulo": "Inversión y búsqueda de analistas", "texto": "PENDIENTE: versión corta de la noticia de inversión", "valor": 2},
+	{"id": "noticia_proyecto", "zona": "proyecto", "titulo": "Proyecto 2027-1", "texto": "PENDIENTE: versión corta (máximo 350 caracteres)", "valor": 1},
+	{"id": "noticia_obras", "zona": "obras", "titulo": "Cierre de una calle", "texto": "Desde el próximo lunes la avenida de acceso principal a las instalaciones de la organización permanecerá cerrada temporalmente debido al inicio de obras de construcción y adecuación vial, es posible que genere congestión vehicular.", "valor": 0}
+  ]
+}

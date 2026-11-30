@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d03c6x7thcru8"]
+
+[ext_resource type="Texture2D" uid="uid://b62kfaphtmtk5" path="res://Assets/Interfaz/folletos_ruta.png" id="1_nrgvk"]
+[ext_resource type="Texture2D" uid="uid://dt21v3kh6mass" path="res://Assets/Interfaz/folletos_horario.png" id="2_cysjm"]
+[ext_resource type="Texture2D" uid="uid://bf37gwgqv0spr" path="res://Assets/Interfaz/folletos_beneficios.png" id="3_pcjee"]
+
+[node name="DocumentoFolleto" type="Control" unique_id=294805156]
+custom_minimum_size = Vector2(448, 224)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ruta" type="TextureButton" parent="." unique_id=1455843024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_nrgvk")
+
+[node name="horario" type="TextureButton" parent="." unique_id=650150005]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_cysjm")
+
+[node name="beneficios" type="TextureButton" parent="." unique_id=11914034]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("3_pcjee")

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bq1tamcbv542g"]
+
+[ext_resource type="Script" uid="uid://d1tvs17iete0m" path="res://Scenes/Interfaz/panel_ampliado.gd" id="1_0u4qn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7x7f"]
+bg_color = Color(0.1692, 0.29453337, 0.47, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u4qn"]
+bg_color = Color(0.075600006, 0.079440005, 0.09, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PanelAmpliado" type="CanvasLayer" unique_id=178392113]
+layer = 10
+script = ExtResource("1_0u4qn")
+
+[node name="Oscuro" type="ColorRect" parent="." unique_id=1780500732]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5176471)
+
+[node name="Documento" type="Control" parent="." unique_id=1336879961]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="CajaTexto" type="Panel" parent="." unique_id=1634862496]
+offset_left = 32.0
+offset_top = 236.0
+offset_right = 608.0
+offset_bottom = 336.0
+
+[node name="Titulo" type="Label" parent="CajaTexto" unique_id=1235283204]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 566.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 12
+
+[node name="Texto" type="RichTextLabel" parent="CajaTexto" unique_id=1994359773]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 24.0
+offset_right = 460.0
+offset_bottom = 96.0
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="Guardar" type="Button" parent="CajaTexto" unique_id=518201495]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 61.0
+offset_right = 563.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_n7x7f")
+
+[node name="Cerrar" type="Button" parent="." unique_id=2114386432]
+offset_left = 608.0
+offset_top = 8.0
+offset_right = 632.0
+offset_bottom = 33.0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_0u4qn")
+text = "X"
+
+[node name="Ayuda" type="Label" parent="." unique_id=1294235745]
+offset_left = 32.0
+offset_top = 340.0
+offset_right = 608.0
+offset_bottom = 363.0
+theme_override_font_sizes/font_size = 12
+text = "Clic para elegir y guardar · Esc para cerrar"
+horizontal_alignment = 1

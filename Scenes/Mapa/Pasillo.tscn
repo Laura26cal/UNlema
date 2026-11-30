@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://dhqon20an6ih3"]
 
-[ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_n2ld6"]
-[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="3_1mj23"]
-[ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_wygtr"]
-[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Libreta.tscn" id="4_1b730"]
-[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/BarraSospecha.tscn" id="5_idw2q"]
-[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Puerta.tscn" id="6_n2ld6"]
+[ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_xeqcb"]
+[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="2_ygkqs"]
+[ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_2tem0"]
+[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_8bo3c"]
+[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_lxiyy"]
+[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_45w0w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1mj23"]
 size = Vector2(4.999996, 64.00001)
@@ -27,7 +27,7 @@ size = Vector2(64, 31.600006)
 
 [node name="Pasillo" type="Node2D" unique_id=363228480]
 scale = Vector2(2.5, 2.5)
-script = ExtResource("1_n2ld6")
+script = ExtResource("1_xeqcb")
 
 [node name="spawn" type="Marker2D" parent="." unique_id=799153419]
 position = Vector2(-216, 104.8)
@@ -37,7 +37,7 @@ z_index = -10
 y_sort_enabled = true
 scale = Vector2(0.9999998, 0.9999998)
 tile_map_data = PackedByteArray("AAACAAMAAgABAAEAAAACAAQAAgABAAEAAAACAAUAAgABAAEAAAACAAYAAgABAAEAAAACAAcAAgABAAEAAAACAAgAAgABAAEAAAACAAkAAgABAAEAAAACAAoAAgABAAEAAAACAAsAAgABAAEAAAACAAwAAgABAAEAAAACAA0AAgABAAEAAAADAAMAAgABAAEAAAADAAQAAgABAAEAAAADAAUAAgABAAEAAAADAAYAAgABAAEAAAADAAcAAgABAAEAAAADAAgAAgABAAEAAAADAAkAAgABAAEAAAADAAoAAgABAAEAAAADAAsAAgABAAEAAAADAAwAAgABAAEAAAADAA0AAgABAAEAAAAEAAwAAgABAAEAAAAEAA0AAgABAAEAAAAFAAwAAgABAAEAAAAFAA0AAgABAAEAAAAGAAwAAgABAAEAAAAGAA0AAgABAAEAAAAHAAwAAgABAAEAAAAHAA0AAgABAAEAAAAIAAwAAgABAAEAAAAIAA0AAgABAAEAAAAJAAwAAgABAAEAAAAJAA0AAgABAAEAAAAKAAwAAgABAAEAAAAKAA0AAgABAAEAAAALAAwAAgABAAEAAAALAA0AAgABAAEAAAAMAAwAAgABAAEAAAAMAA0AAgABAAEAAAANAAwAAgABAAEAAAANAA0AAgABAAEAAAAOAAwAAgABAAEAAAAOAA0AAgABAAEAAAAPAAwAAgABAAEAAAAPAA0AAgABAAEAAAAQAAwAAgABAAEAAAAQAA0AAgABAAEAAAARAAwAAgABAAEAAAARAA0AAgABAAEAAAASAAwAAgABAAEAAAASAA0AAgABAAEAAAATAAwAAgABAAEAAAATAA0AAgABAAEAAAAUAAwAAgABAAEAAAAVAAwAAgABAAEAAAAVAA0AAgABAAEAAAAUAA0AAgABAAEAAAANAA4AAgABAAEAAAAOAA4AAgABAAEAAAAJAA4AAgABAAEAAAAKAA4AAgABAAEAAAADAA4AAgABAAEAAAAEAA4AAgABAAEAAAACAA4AAgABAAEAAAAFAA4AAgABAAEAAAAGAA4AAgABAAEAAAAHAA4AAgABAAEAAAAIAA4AAgABAAEAAAALAA4AAgABAAEAAAAMAA4AAgABAAEAAAAPAA4AAgABAAEAAAAQAA4AAgABAAEAAAARAA4AAgABAAEAAAASAA4AAgABAAEAAAATAA4AAgABAAEAAAAUAA4AAgABAAEAAAAVAA4AAgABAAEAAAA=")
-tile_set = ExtResource("3_1mj23")
+tile_set = ExtResource("2_ygkqs")
 y_sort_origin = -10
 rendering_quadrant_size = 32
 
@@ -46,20 +46,20 @@ z_index = -6
 y_sort_enabled = true
 scale = Vector2(0.99999994, 0.99999994)
 tile_map_data = PackedByteArray("AAAVAAwAAgACAAEAAAABAAYAAgACAAEAAAABAAcAAgACAAEAAAABAAgAAgACAAEAAAABAAkAAgACAAEAAAABAAoAAgACAAEAAAABAAsAAgACAAEAAAABAAwAAgACAAEAAAABAA0AAgACAAEAAAACAAIAAgACAAMAAAACAA4AAgAAAAMAAAADAAIAAgABAAAAAAAEAAsAAgACAAMAAAAFAAsAAgABAAAAAAAFAA4AAgACAAMAAAAGAAsAAgABAAAAAAAGAA4AAgABAAIAAAAHAAsAAgAAAAMAAAAHAA4AAgABAAIAAAAIAA4AAgAAAAMAAAAKAAsAAgACAAMAAAALAAsAAgABAAAAAAALAA4AAgACAAMAAAAMAAsAAgABAAAAAAAMAA4AAgAAAAMAAAANAAsAAgAAAAMAAAAPAA4AAgACAAMAAAAQAAsAAgACAAMAAAAQAA4AAgABAAIAAAARAAsAAgABAAAAAAARAA4AAgABAAIAAAASAAsAAgABAAAAAAASAA4AAgABAAIAAAATAAsAAgABAAAAAAATAA4AAgABAAIAAAAUAAsAAgABAAAAAAAUAA4AAgABAAIAAAAVAAsAAgACAAAAAAAVAA0AAgACAAEAAAAVAA4AAgACAAIAAAABAA4AAgACAAUAAAAEAAIAAgAAAAYAAAAEAAMAAgAAAAEAAAAEAAQAAgAAAAEAAAAEAAUAAgAAAAEAAAAEAAYAAgAAAAEAAAAEAAcAAgAAAAEAAAAEAAgAAgAAAAQAAAABAAUAAgACAAEAAAA=")
-tile_set = ExtResource("3_1mj23")
+tile_set = ExtResource("2_ygkqs")
 rendering_quadrant_size = 32
 
-[node name="Player" parent="." unique_id=2048675681 instance=ExtResource("3_wygtr")]
+[node name="Player" parent="." unique_id=2048675681 instance=ExtResource("3_2tem0")]
 position = Vector2(-217.59998, 106.4)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2083561538]
 
-[node name="Libreta" parent="." unique_id=1231893705 instance=ExtResource("4_1b730")]
+[node name="Libreta" parent="." unique_id=1231893705 instance=ExtResource("4_8bo3c")]
 visible = false
 
-[node name="BarraSospecha" parent="." unique_id=1071959872 instance=ExtResource("5_idw2q")]
+[node name="BarraSospecha" parent="." unique_id=1071959872 instance=ExtResource("5_lxiyy")]
 
-[node name="Puerta" parent="." unique_id=1684389437 instance=ExtResource("6_n2ld6")]
+[node name="Puerta" parent="." unique_id=1684389437 instance=ExtResource("6_45w0w")]
 position = Vector2(75.2, 97.200005)
 escena_destino = "uid://b36khxue4s3fn"
 punto_entrada_destino = "EntradaDesdePasillo"
@@ -72,7 +72,7 @@ shape = SubResource("RectangleShape2D_1mj23")
 [node name="EntradaDesdeRecepcion" type="Marker2D" parent="." unique_id=251593842]
 position = Vector2(85.2, 131.2)
 
-[node name="Puerta2" parent="." unique_id=1778175908 instance=ExtResource("6_n2ld6")]
+[node name="Puerta2" parent="." unique_id=1778175908 instance=ExtResource("6_45w0w")]
 position = Vector2(166.8, 291.19998)
 escena_destino = "uid://bqipuiqo0hesf"
 punto_entrada_destino = "EntradaDesdePasillo"
@@ -85,7 +85,7 @@ shape = SubResource("RectangleShape2D_n2ld6")
 [node name="EntradaDesdeOficina" type="Marker2D" parent="." unique_id=1113618784]
 position = Vector2(108.8, 320.8)
 
-[node name="Puerta3" parent="." unique_id=1780896724 instance=ExtResource("6_n2ld6")]
+[node name="Puerta3" parent="." unique_id=1780896724 instance=ExtResource("6_45w0w")]
 position = Vector2(125.19999, 481.19998)
 escena_destino = "uid://d11dkc3eu0xvp"
 punto_entrada_destino = "EntradaDesdePasillo"
@@ -98,7 +98,7 @@ shape = SubResource("RectangleShape2D_wygtr")
 [node name="EntradaDesdeSalaReuniones" type="Marker2D" parent="." unique_id=646274172]
 position = Vector2(134.4, 430.80002)
 
-[node name="Puerta4" parent="." unique_id=277192627 instance=ExtResource("6_n2ld6")]
+[node name="Puerta4" parent="." unique_id=277192627 instance=ExtResource("6_45w0w")]
 escena_destino = "uid://b1qh4b3u2emw0"
 punto_entrada_destino = "EntradaDesdePasillo"
 
@@ -110,7 +110,7 @@ shape = SubResource("RectangleShape2D_1b730")
 [node name="EntradaDesdeImpresion" type="Marker2D" parent="." unique_id=1012529299]
 position = Vector2(487.99997, 399.6)
 
-[node name="Puerta5" parent="." unique_id=342549512 instance=ExtResource("6_n2ld6")]
+[node name="Puerta5" parent="." unique_id=342549512 instance=ExtResource("6_45w0w")]
 escena_destino = "uid://bxwgwlk07ouw6"
 punto_entrada_destino = "EntradaDesdePasillo"
 
@@ -122,7 +122,7 @@ shape = SubResource("RectangleShape2D_idw2q")
 [node name="EntradaDesdeCocina" type="Marker2D" parent="." unique_id=1186047088]
 position = Vector2(454.8, 434.8)
 
-[node name="Puerta6" parent="." unique_id=988617757 instance=ExtResource("6_n2ld6")]
+[node name="Puerta6" parent="." unique_id=988617757 instance=ExtResource("6_45w0w")]
 escena_destino = "uid://vj8ihtiygcsy"
 punto_entrada_destino = "EntradaDesdePasillo"
 
