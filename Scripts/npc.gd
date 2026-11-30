@@ -1,7 +1,9 @@
-
 extends Area2D
 
 signal iniciar_conversacion(npc)
+
+@export var nombre_npc: String
+@export_multiline var dialogos: Array[String]
 
 @onready var interaction_prompt: Label = $InteractionPrompt
 
@@ -9,9 +11,11 @@ var jugador_cerca: Player = null
 
 
 func _ready():
+	add_to_group("npcs")
+	
 	interaction_prompt.text = "[E]"
 	interaction_prompt.hide()
-
+	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 

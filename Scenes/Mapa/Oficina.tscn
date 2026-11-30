@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_q55ij"]
 [ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_hppxq"]
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_42y81"]
+[ext_resource type="PackedScene" uid="uid://bo5acxataio2" path="res://Scenes/NPC.tscn" id="7_j7iiw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ckhxu"]
 texture = ExtResource("2_j7iiw")
@@ -110,6 +111,62 @@ shape = SubResource("RectangleShape2D_nm6kw")
 [node name="EntradaDesdeImpresion" type="Marker2D" parent="." unique_id=1981848452]
 position = Vector2(399.99997, 319.2)
 scale = Vector2(0.99999976, 0.99999976)
+
+[node name="NPC_entrevistador" parent="." unique_id=1619910398 instance=ExtResource("7_j7iiw")]
+position = Vector2(256.4, 222.4)
+nombre_npc = "Entrevistador"
+dialogos = Array[String](["Buenos días, tome asiento."])
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=413604497]
+
+[node name="DialogueUI" type="Control" parent="DialogueLayer" unique_id=1004984959]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialoguePanel" type="Panel" parent="DialogueLayer/DialogueUI" unique_id=1956348978]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueLayer/DialogueUI/DialoguePanel" unique_id=949109385]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer" unique_id=962220983]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1531150805]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1879357700]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContinueLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=7285277]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [editable path="Puerta"]
 [editable path="Puerta2"]

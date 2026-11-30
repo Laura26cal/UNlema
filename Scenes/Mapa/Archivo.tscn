@@ -56,4 +56,55 @@ shape = SubResource("RectangleShape2D_cjmqm")
 [node name="EntradaDesdePasillo" type="Marker2D" parent="." unique_id=759410283]
 position = Vector2(327.19998, 500)
 
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1218754719]
+
+[node name="DialogueUI" type="Control" parent="DialogueLayer" unique_id=1251144591]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialoguePanel" type="Panel" parent="DialogueLayer/DialogueUI" unique_id=1636726199]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueLayer/DialogueUI/DialoguePanel" unique_id=1148453551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer" unique_id=278449344]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=538536463]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1888637669]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContinueLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1077084571]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [editable path="Puerta"]

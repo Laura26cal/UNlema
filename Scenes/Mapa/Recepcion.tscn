@@ -46,7 +46,10 @@ visible = false
 
 [node name="BarraSospecha" parent="." unique_id=1071959872 instance=ExtResource("5_2uvna")]
 
-[node name="NPC" parent="." unique_id=1619910398 instance=ExtResource("6_muqwq")]
+[node name="NPC_recepcionista" parent="." unique_id=1619910398 instance=ExtResource("6_muqwq")]
+position = Vector2(-46.399998, 85.6)
+nombre_npc = "Recepcionista"
+dialogos = Array[String](["Bienvenido a Vertex Solutions.", "La empresa cuenta actualmente con una oportunidad laboral disponible."])
 
 [node name="Puerta" parent="." unique_id=1684389437 instance=ExtResource("7_jfcxx")]
 position = Vector2(71.2, 127.600006)
@@ -62,5 +65,56 @@ shape = SubResource("RectangleShape2D_jfcxx")
 position = Vector2(46.8, 128)
 
 [node name="PanelAmpliado" parent="." unique_id=178392113 instance=ExtResource("8_cntxs")]
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1324436386]
+
+[node name="DialogueUI" type="Control" parent="DialogueLayer" unique_id=1037975592]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialoguePanel" type="Panel" parent="DialogueLayer/DialogueUI" unique_id=1037247350]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueLayer/DialogueUI/DialoguePanel" unique_id=613606262]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer" unique_id=64917698]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1202059315]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1409672503]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContinueLabel" type="Label" parent="DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1824729712]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [editable path="Puerta"]
