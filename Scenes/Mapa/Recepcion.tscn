@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_grvtj"]
 [ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="2_jfcxx"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_pih52"]
-[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Libreta.tscn" id="4_efq0k"]
-[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/BarraSospecha.tscn" id="5_2uvna"]
+[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_efq0k"]
+[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_2uvna"]
 [ext_resource type="PackedScene" uid="uid://bo5acxataio2" path="res://Scenes/NPC.tscn" id="6_muqwq"]
-[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Puerta.tscn" id="7_jfcxx"]
+[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="7_jfcxx"]
+[ext_resource type="PackedScene" uid="uid://bq1tamcbv542g" path="res://Scenes/Interfaz/PanelAmpliado.tscn" id="8_cntxs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jfcxx"]
 size = Vector2(4.999998, 64.000015)
@@ -59,5 +60,7 @@ shape = SubResource("RectangleShape2D_jfcxx")
 
 [node name="EntradaDesdePasillo" type="Marker2D" parent="." unique_id=1622036859]
 position = Vector2(46.8, 128)
+
+[node name="PanelAmpliado" parent="." unique_id=178392113 instance=ExtResource("8_cntxs")]
 
 [editable path="Puerta"]

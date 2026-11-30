@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dd6d0pl6w1dt5" path="res://Assets/Entorno/tilesets/tilesetBases.png" id="2_melj0"]
 [ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="3_melj0"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_y6qlc"]
-[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Libreta.tscn" id="4_qomm5"]
-[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/BarraSospecha.tscn" id="5_phr18"]
-[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Puerta.tscn" id="6_r8e2h"]
+[ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_qomm5"]
+[ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_phr18"]
+[ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_r8e2h"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_jfcxx"]
 tile_data = PackedInt32Array(0, 4, 0, 65536, 4, 1, 131072, 4, 1, 196608, 4, 1, 262144, 4, 1, 327680, 4, 1, 1, 65540, 0, 2, 65540, 0, 3, 65540, 0, 4, 65540, 0, 5, 65540, 0, 6, 65540, 0, 7, 65540, 0, 8, 65540, 0, 9, 131076, 0, 65545, 131076, 1, 131081, 131076, 1, 196617, 131076, 1)
