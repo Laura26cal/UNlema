@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_hppxq"]
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_42y81"]
 [ext_resource type="PackedScene" uid="uid://bo5acxataio2" path="res://Scenes/NPC.tscn" id="7_j7iiw"]
+[ext_resource type="PackedScene" uid="uid://meny148f28pr" path="res://Scenes/Interfaz/EntrevistaUI.tscn" id="8_b5lkn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ckhxu"]
 texture = ExtResource("2_j7iiw")
@@ -56,7 +57,7 @@ scale = Vector2(2.5, 2.5)
 script = ExtResource("1_nfwbf")
 
 [node name="spawn" type="Marker2D" parent="." unique_id=799153419]
-position = Vector2(-216, 104.8)
+position = Vector2(183.99997, 165.2)
 
 [node name="PISO" type="TileMapLayer" parent="." unique_id=1307096044]
 z_index = -10
@@ -76,7 +77,7 @@ tile_set = SubResource("TileSet_2w68d")
 rendering_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=2048675681 instance=ExtResource("3_b5lkn")]
-position = Vector2(-217.59998, 106.4)
+position = Vector2(183.99997, 166.8)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2083561538]
 
@@ -167,6 +168,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="EntrevistaUI" parent="." unique_id=413257410 instance=ExtResource("8_b5lkn")]
+
+[node name="StartInterviewDialog" type="ConfirmationDialog" parent="." unique_id=959648048]
 
 [editable path="Puerta"]
 [editable path="Puerta2"]
