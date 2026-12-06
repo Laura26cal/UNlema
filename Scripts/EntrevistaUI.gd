@@ -1,6 +1,18 @@
 extends CanvasLayer
 
-signal respuesta_confirmada(puntuacion: int, indice_opcion: int)
+signal respuesta_confirmada(
+	puntuacion: int,
+	indice_opcion: int,
+	retroalimentacion: String
+)
+
+signal continuar_solicitado
+
+@onready var score_label: Label = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header/ScoreLabel
+@onready var answers_grid: GridContainer = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid
+
+var esperando_retroalimentacion: bool = false
+var esperando_continuar: bool = false
 
 @onready var interview_panel: Control = $InterviewPanel
 @onready var title_label: Label = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header/TitleLabel
@@ -38,23 +50,52 @@ func _ready() -> void:
 func mostrar_pregunta(datos: Dictionary, numero: int, total: int) -> void:
 	current_question = datos
 	selected_index = 0
+	
+	esperando_retroalimentacion = false
 
+	answers_grid.show()
+
+	instructions_label.text = "Selecciona una respuesta y presiona E para confirmar"
+	
 	title_label.text = "ENTREVISTA LABORAL"
 	progress_label.text = "Pregunta %d de %d" % [numero, total]
 	question_label.text = datos["pregunta"]
 
-	var opciones: Array = datos["opciones"]
+	var opciones: Array = datos["opciones"].duplicate()
+	opciones.shuffle()
+
+	current_question["opciones"] = opciones
 
 	for i in range(4):
 		answer_labels[i].text = opciones[i]["texto"]
+		answer_buttons[i].show()
+		answer_buttons[i].disabled = false
 
+	esperando_continuar = false
 	question_active = true
+
+	instructions_label.text = "Selecciona una respuesta y presiona E para confirmar"
+
+	answers_grid.show()
 	interview_panel.show()
+
 	actualizar_seleccion()
 
 
 # Procesa la navegación y confirmación mediante teclado.
 func _unhandled_input(event: InputEvent) -> void:
+
+	# Si estamos mostrando retroalimentación,
+	# E permite avanzar a la siguiente pregunta.
+	if esperando_retroalimentacion:
+
+		if event.is_action_pressed("interact"):
+			esperando_retroalimentacion = false
+			continuar_solicitado.emit()
+			get_viewport().set_input_as_handled()
+
+			return
+
 	if not question_active:
 		return
 
@@ -83,7 +124,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	actualizar_seleccion()
 	get_viewport().set_input_as_handled()
 
-
 # Actualiza visualmente la opción seleccionada.
 func actualizar_seleccion() -> void:
 	for i in range(answer_buttons.size()):
@@ -105,33 +145,50 @@ func _on_answer_clicked(indice: int) -> void:
 
 # Registra la respuesta y devuelve su puntuación.
 func confirmar_respuesta() -> void:
+
 	if not question_active:
 		return
 
 	question_active = false
 
 	var opciones: Array = current_question["opciones"]
+
 	var puntuacion: int = opciones[selected_index]["valor"]
+	var retroalimentacion: String = opciones[selected_index]["retroalimentacion"]
 
-	respuesta_confirmada.emit(puntuacion, selected_index)
-
+	respuesta_confirmada.emit(
+		puntuacion,
+		selected_index,
+		retroalimentacion
+	)
 
 # Oculta la interfaz cuando termina la actividad.
 func cerrar_entrevista() -> void:
 	question_active = false
+	esperando_continuar = false
 	interview_panel.hide()
 	
-	
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept") and not question_active:
-		var pregunta_prueba = {
-			"pregunta": "¿Cómo actuarías si recibes una tarea urgente que no sabes realizar?",
-			"opciones": [
-				{"texto": "Intentaría resolverla sin pedir ayuda.", "valor": 0},
-				{"texto": "Buscaría recursos y orientación de un compañero con experiencia.", "valor": 2},
-				{"texto": "Esperaría hasta que mi supervisor estuviera disponible.", "valor": 1},
-				{"texto": "Delegaría la tarea para evitar cometer errores.", "valor": 1}
-			]
-		}
 
-		mostrar_pregunta(pregunta_prueba, 1, 3)
+func actualizar_puntuacion(puntos: int, ultima_puntuacion: int) -> void:
+	score_label.text = "%d/10" % puntos
+
+	if ultima_puntuacion == 2:
+		score_label.add_theme_color_override("font_color", Color.GREEN)
+	elif ultima_puntuacion == 1:
+		score_label.add_theme_color_override("font_color", Color.YELLOW)
+	else:
+		score_label.add_theme_color_override("font_color", Color.RED)
+		
+func reiniciar_puntuacion() -> void:
+	score_label.text = "0/6"
+	score_label.add_theme_color_override("font_color", Color.BLACK)
+
+func mostrar_retroalimentacion(mensaje: String) -> void:
+
+	answers_grid.hide()
+
+	question_label.text = mensaje
+
+	instructions_label.text = "Presiona E para continuar"
+
+	esperando_retroalimentacion = true

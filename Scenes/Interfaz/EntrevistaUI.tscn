@@ -44,16 +44,26 @@ layout_mode = 2
 
 [node name="ProgressLabel" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1753251574]
 layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=383823186]
+layout_mode = 2
+horizontal_alignment = 2
 
 [node name="QuestionPanel" type="PanelContainer" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=824494846]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="QuestionLabel" type="RichTextLabel" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/QuestionPanel" unique_id=1675886961]
+custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
+fit_content = true
+scroll_active = false
 
 [node name="AnswersGrid" type="GridContainer" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1298289454]
 layout_mode = 2
-size_flags_vertical = 3
 columns = 2
 
 [node name="AnswerA" type="Button" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid" unique_id=94493953]
@@ -68,6 +78,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 2.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -79,6 +93,7 @@ theme_override_constants/margin_bottom = 12
 [node name="Label" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid/AnswerA/MarginContainer" unique_id=1408207841]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -105,6 +120,7 @@ theme_override_constants/margin_bottom = 12
 [node name="Label" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid/AnswerB/MarginContainer" unique_id=586270828]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -131,6 +147,7 @@ theme_override_constants/margin_bottom = 12
 [node name="Label" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid/AnswerC/MarginContainer" unique_id=604252900]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -157,8 +174,9 @@ theme_override_constants/margin_bottom = 12
 [node name="Label" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid/AnswerD/MarginContainer" unique_id=941014162]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="InstructionsLabel" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1795524158]
+[node name="InstructionsLabel" type="Label" parent="InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=995949432]
 layout_mode = 2

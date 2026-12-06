@@ -129,7 +129,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DialoguePanel" type="Panel" parent="DialogueLayer/DialogueUI" unique_id=1956348978]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 130)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

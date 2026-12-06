@@ -6,6 +6,7 @@ extends Node2D
 @onready var continue_label = $DialogueLayer/DialogueUI/DialoguePanel/MarginContainer/VBoxContainer/ContinueLabel
 @onready var player_state_machine: StateMachine = $Player/StateMachine
 @onready var start_interview_dialog: ConfirmationDialog = get_node_or_null("StartInterviewDialog")
+@onready var entrevista_ui = get_node_or_null("EntrevistaUI")
 
 var dialogue_active := false
 var dialogue_index := 0
@@ -20,12 +21,109 @@ var tecla_e_anterior := false
 var esperar_soltar_e := false
 var opcion_seleccionada := "aceptar"
 
+var preguntas: Array[Dictionary] = [
+	{
+		"pregunta": "¿Por qué deberíamos contratarte a ti y no a otra persona?",
+		"opciones": [
+			{"texto": "Creo que deberían contratarme porque necesito una oportunidad laboral y estoy seguro de que puedo aprender rápidamente lo que me pidan. Considero que con el tiempo podría acostumbrarme a las funciones del puesto.",
+			"valor": 0,
+			"retroalimentacion": "Elegiste esta opción mostrando inicialmente tu interés en el puesto, es importante mencionar las habilidades relevantes, así como la adecuación en objetivos personales y de la organización."},
+			{"texto": "Considero que puedo aportar al equipo gracias a mis conocimientos, mi capacidad para adaptarme a diferentes situaciones y mi disposición para aprender. Además, me interesa asumir nuevos retos y contribuir al cumplimiento de los objetivos de la empresa",
+			"valor": 2,
+			"retroalimentacion": "Elegiste la mejor opción, inicia con una respuesta entusiasta, transformaste la información previa que tenías y le añadiste la perspectiva futura de tus intereses futuros y cómo se alinean con los de la organización."},
+			{"texto": "Me considero una persona comprometida, responsable y con facilidad para trabajar con otras personas. Procuro cumplir con mis actividades y mantener una buena disposición frente a las tareas que se me asignan.",
+			"valor": 1,
+			"retroalimentacion": "Elegiste una buena opción, mencionaste características tuyas relacionadas al trabajo en equipo, a la actitud ante tareas y a la responsabilidad, las cuales conociste antes en los datos de la primera misión."},
+			{"texto": "Pienso que soy una buena opción porque tengo interés en adquirir experiencia, fortalecer mis habilidades y demostrar que puedo desempeñarme adecuadamente en las responsabilidades del cargo.",
+			"valor": 1,
+			"retroalimentacion": "Elegiste una buena opción, tu respuesta demuestra una buena actitud ante los retos, ten en cuenta el grado de alineamiento de tus objetivos y los de la organización."}
+		]
+	},
+	{
+		"pregunta": "Revisando tu hoja de vida, esta menciona que acabas de graduarte y no tienes experiencia laboral previa, ¿Por qué deberíamos contratarte?",
+		"opciones": [
+			{"texto": "Aunque todavía no cuento con experiencia laboral formal, durante mi formación adquirí conocimientos y desarrollé habilidades que puedo aplicar en este cargo. Tengo iniciativa, disposición para aprender y motivación para asumir responsabilidades y crecer profesionalmente.",
+			"valor": 2,
+			"retroalimentacion": "Retroalimentación A"},
+			{"texto": "Durante mi formación académica tuve la oportunidad de realizar diferentes actividades y trabajos en equipo que me permitieron desarrollar habilidades de comunicación, organización y cumplimiento de responsabilidades.",
+			"valor": 1,
+			"retroalimentacion": "Retroalimentación B"},
+			{"texto": "Considero que mi formación profesional me ha brindado herramientas suficientes para comenzar a desempeñarme en el campo laboral. Además, tengo interés en conocer cómo funcionan los procesos dentro de una organización.",
+			"valor": 1,
+			"retroalimentacion": "Retroalimentación C"},
+			{"texto": "Aunque no tengo experiencia laboral, considero que puedo desempeñarme bien porque aprendí varios conceptos durante la carrera. Espero que las actividades del cargo no sean demasiado diferentes de lo que estudié.",
+			"valor": 0,
+			"retroalimentacion": "Retroalimentación D"}
+		]
+		
+	},
+	{
+		"pregunta": "¿Cuál es tu mayor debilidad y qué estás haciendo para mejorarla?",
+		"opciones": [
+			{"texto": "A veces tengo dificultades para organizar varias actividades cuando debo realizarlas al mismo tiempo. Para mejorar, estoy utilizando listas de tareas y estableciendo prioridades que me permitan cumplir con mis responsabilidades.",
+			"valor": 1,
+			"retroalimentacion": "Has elegido una buena opción, reconocer tus debilidades es importante, así como explicar acciones que estás haciendo para mejorar."},
+			{"texto": "En ocasiones me cuesta expresar mis ideas cuando estoy frente a varias personas. Por eso, estoy intentando participar con mayor frecuencia en reuniones y actividades grupales para fortalecer mi seguridad al comunicarse.",
+			"valor": 1,
+			"retroalimentacion": " Elegiste una buena opción, aunque reconoces tu debilidad es importante que realices acciones para poder mejorar."},
+			{"texto": "Una de mis principales debilidades es que a veces me cuesta delegar responsabilidades porque quiero asegurarme de que todo salga bien. Para mejorar, estoy aprendiendo a confiar en las capacidades de los demás y a distribuir las tareas de manera más equilibrada.",
+			"valor": 2,
+			"retroalimentacion": "Elegiste la mejor opción, reconoces tu debilidad y propones alternativas activas para mejorar en torno a esto, delegar responsabilidades es una habilidad bastante importante en un contexto organizacional."},
+			{"texto": "Considero que soy una persona bastante exigente conmigo misma y me gusta que las cosas salgan bien. Sin embargo, no creo que esto represente una dificultad importante, ya que siempre intento mantener un buen desempeño.",
+			"valor": 0,
+			"retroalimentacion": "Elegiste una opción que no menciona ninguna debilidad, como es natural todas las personas tenemos fortalezas y oportunidades de mejora, también es importante reconocer momentos de descanso y apoyo."}
+		]
+	},
+	{
+		"pregunta": "¿Qué debería una persona contratada para el rol que necesitamos en los primeros tres meses?",
+		"opciones": [
+			{"texto": "Aprender los procesos y herramientas del equipo, estar dispuesta a recibir retroalimentación y entregar informes de desde el inicio.",
+			"valor": 2,
+			"retroalimentacion": "Elegiste la mejor opción, combinas aprendizaje, comunicación y un aporte temprano."},
+			{"texto": "Enfocarse en cumplir estrictamente las tareas asignadas y observar cómo trabaja el equipo para aprender rápido las tareas asignadas.",
+			"valor": 1,
+			"retroalimentacion": "Elegiste una buena opción, el desarrollo de actividades y tareas es importante dentro de tu nuevo rol como base sólida, siempre se debe complementar con otro tipo de medidas."},
+			{"texto": "Entender los objetivos de su rol y construir relaciones de confianza con sus compañeros.",
+			"valor": 1,
+			"retroalimentacion": "Tu respuesta indica que es importante para ti conocer una perspectiva más amplia de tu rol, valoradas las expectativas de tu rol desde el primer momento."},
+			{"texto": "Participar dando ideas sólo cuando es requerido, una persona inexperta no debe encargarse de gestionarlo todo.",
+			"valor": 0,
+			"retroalimentacion": "Tu respuesta indica una actitud inicial de incertidumbre ante tu rol, es importante que reconozcas procesos de participación, reconocimiento de tu equipo de trabajo y tu involucramiento como elementos importantes de la adaptación."}
+		]
+	},
+	{
+		"pregunta": "¿Cuáles consideras que son típicamente las cosas más difíciles al trabajar en equipo siendo un nuevo miembro dentro de una organización?",
+		"opciones": [
+			{"texto": "Entrar en el grupo de pie, las dinámicas y los códigos de comunicación, manejo de tiempo y de trabajo son relevantes y es importante ponerse al día con estos.",
+			"valor": 2,
+			"retroalimentacion": "Elegiste la mejor opción, es importante identificar dificultades latentes y proponer alternativas adecuadas para poder afrontarlas desde tus actitudes y aptitudes."},
+			{"texto": "Ajustar mis ideas y participaciones a la forma de trabajo del equipo u organización, es importante que sea de forma respetuosa y articulada.",
+			"valor": 1,
+			"retroalimentacion": "Elegiste una buena opción, mostrando flexibilidad y consideración por las dinámicas de trabajo previas de tu grupo."},
+			{"texto": "Lograr que el equipo deposite su confianza y algunas tareas para mí, encontrar mi rol y mi espacio.",
+			"valor": 1,
+			"retroalimentacion": "Tu respuesta muestra que efectivamente es una dificultad real, sin embargo es responsable y deseable que confíes en tus habilidades de comunicación, de organización y de conocimiento técnico para resolver esta dificultad."},
+			{"texto": "Preguntar algunas dudas que tenga, es posible que el equipo tenga su forma de hacer las cosas.",
+			"valor": 0,
+			"retroalimentacion": "Tu respuesta indica una dificultad común, sin embargo es importante abordarla desde el inicio de tu proceso de contratación con directrices más claras de tu rol."}
+		]
+	}
+]
+
+var pregunta_actual: int = 0
+var puntuacion_total: int = 0
+var respuestas_poco_satisfactorias: int = 0
+
 func _ready() -> void:
 	dialogue_panel.hide()
 	
 	if start_interview_dialog != null:
 		start_interview_dialog.confirmed.connect(_on_start_interview_confirmed)
 		start_interview_dialog.canceled.connect(_on_start_interview_canceled)
+		
+	if entrevista_ui != null:
+		entrevista_ui.respuesta_confirmada.connect(_on_respuesta_confirmada)
+		entrevista_ui.continuar_solicitado.connect(_on_continuar_entrevista)
 
 	# Buscar todos los NPC de esta escena y conectar sus señales.
 	var npcs = get_tree().get_nodes_in_group("npcs")
@@ -43,6 +141,9 @@ func _ready() -> void:
 
 		if marcador and has_node("Player"):
 			$Player.global_position = marcador.global_position
+		
+		#if entrevista_ui != null:
+			#entrevista_ui.respuesta_confirmada.connect(_on_respuesta_confirmada)
 
 
 func _on_npc_iniciar_conversacion(npc) -> void:
@@ -114,14 +215,15 @@ func _input(event: InputEvent) -> void:
 func _on_start_interview_confirmed() -> void:
 	print("El jugador aceptó comenzar la entrevista.")
 
-	# Por ahora, solamente restauramos el movimiento.
-	# En el siguiente paso conectaremos aquí la interfaz de entrevista.
-	player_state_machine.change_to(
-		player_state_machine.default_state.name
-	)
+	pregunta_actual = 0
+	puntuacion_total = 0
+	respuestas_poco_satisfactorias = 0
+
+	if entrevista_ui != null:
+		entrevista_ui.reiniciar_puntuacion()
+		mostrar_pregunta_actual()
 
 	current_npc = null
-
 
 func _on_start_interview_canceled() -> void:
 	print("El jugador rechazó comenzar la entrevista.")
@@ -180,3 +282,52 @@ func _process(_delta: float) -> void:
 	tecla_a_anterior = tecla_a
 	tecla_d_anterior = tecla_d
 	tecla_e_anterior = tecla_e
+
+func _on_respuesta_confirmada(
+	puntuacion: int,
+	indice_opcion: int,
+	retroalimentacion: String
+) -> void:
+
+	puntuacion_total += puntuacion
+
+	if puntuacion < 2:
+		respuestas_poco_satisfactorias += 1
+
+	entrevista_ui.actualizar_puntuacion(
+		puntuacion_total,
+		puntuacion
+	)
+
+	entrevista_ui.mostrar_retroalimentacion(retroalimentacion)
+
+	print("Puntuación obtenida: ", puntuacion)
+	print("Puntuación acumulada: ", puntuacion_total, "/10")
+	print("Respuestas poco satisfactorias: ", respuestas_poco_satisfactorias)
+
+func mostrar_pregunta_actual() -> void:
+	entrevista_ui.mostrar_pregunta(
+		preguntas[pregunta_actual],
+		pregunta_actual + 1,
+		preguntas.size()
+	)
+
+func _on_continuar_entrevista() -> void:
+
+	pregunta_actual += 1
+
+	if pregunta_actual < preguntas.size():
+		mostrar_pregunta_actual()
+
+	else:
+		finalizar_entrevista()
+
+func finalizar_entrevista() -> void:
+	print("Entrevista finalizada.")
+	print("Puntuación final: ", puntuacion_total, "/10")
+
+	entrevista_ui.cerrar_entrevista()
+
+	player_state_machine.change_to(
+		player_state_machine.default_state.name
+	)
