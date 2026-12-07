@@ -23,8 +23,9 @@ func _on_body_exited(body: Node) -> void:
 		aviso.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if jugador_cerca and event.is_action_pressed("interact"):
+	if jugador_cerca and not Global.libreta_abierta and event.is_action_pressed("interact"):
 		var panel = get_tree().get_first_node_in_group("panel_ampliado")
 		if panel and not panel.visible:
 			get_viewport().set_input_as_handled()
-			panel.abrir(tipo)
+			if panel.abrir(tipo):
+				Libreta.registrar_visita(punto_id)   # cuenta para cerrar la misión 1

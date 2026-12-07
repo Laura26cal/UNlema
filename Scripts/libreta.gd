@@ -7,7 +7,7 @@ signal mision_1_completada
 
 const PUNTOS_MISION_1 := ["carteles", "folletos", "noticias"]
 
-var max_espacios := 5
+var max_espacios := 3      # misión 1: la libreta tiene 3 espacios (según el documento de mecánicas)
 var limite_activo := true
 var items: Array[ItemInfo] = []
 
@@ -31,6 +31,16 @@ func agregar(item: ItemInfo) -> bool:
 	item_agregado.emit(item)
 	libreta_cambio.emit()
 	return true
+
+func quitar(id: String) -> bool:
+	if mision_1_cerrada:
+		return false
+	for i in items.size():
+		if items[i].id == id:
+			items.remove_at(i)
+			libreta_cambio.emit()
+			return true
+	return false
 
 func items_de_tipo(tipos: Array) -> Array[ItemInfo]:
 	var r: Array[ItemInfo] = []
