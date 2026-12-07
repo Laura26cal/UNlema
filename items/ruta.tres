@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://cx0khg3pfauae"]
+
+[ext_resource type="Script" uid="uid://b5ot5udcril1n" path="res://ItemInfo.gd" id="1_63pde"]
+[ext_resource type="Texture2D" uid="uid://b62kfaphtmtk5" path="res://Assets/Interfaz/folletos_ruta.png" id="1_fcyu5"]
+
+[resource]
+script = ExtResource("1_63pde")
+id = "ruta"
+tipo = "folleto"
+titulo = "Ruta"
+texto = "Se alquila un departamento cerca de nuestra organización, ideal para quienes buscan comodidad y facilidad de transporte.
+- Ubicación estratégica.
+- Fácil acceso al lugar de trabajo.
+- Espacio cómodo y acogedor"
+valor = 1
+imagen = ExtResource("1_fcyu5")
+metadata/_custom_type_script = "uid://b5ot5udcril1n"

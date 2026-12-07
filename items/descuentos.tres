@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemInfo" format=3 uid="uid://dstm3q0h7cc87"]
+
+[ext_resource type="Script" uid="uid://b5ot5udcril1n" path="res://ItemInfo.gd" id="1_6ymvc"]
+[ext_resource type="Texture2D" uid="uid://bf37gwgqv0spr" path="res://Assets/Interfaz/folletos_beneficios.png" id="1_ogjjx"]
+
+[resource]
+script = ExtResource("1_6ymvc")
+id = "descuentos"
+tipo = "folleto"
+titulo = "Descuentos"
+texto = "Podrás disfrutar de descuentos exclusivos en el gimnasio del edificio, facilitando el acceso a espacios de actividad física y cuidado personal, tarifas preferenciales incluidas en la cafetería adicionalmente."
+imagen = ExtResource("1_ogjjx")
+metadata/_custom_type_script = "uid://b5ot5udcril1n"

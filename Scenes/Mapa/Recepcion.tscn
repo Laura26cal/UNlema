@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bo5acxataio2" path="res://Scenes/NPC.tscn" id="6_muqwq"]
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="7_jfcxx"]
 [ext_resource type="PackedScene" uid="uid://bq1tamcbv542g" path="res://Scenes/Interfaz/PanelAmpliado.tscn" id="8_cntxs"]
+[ext_resource type="PackedScene" uid="uid://dvl83gbj4nqpr" path="res://Scenes/interactuable.tscn" id="10_v8jmr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v8jmr"]
 texture = ExtResource("3_ft5ts")
@@ -71,7 +72,7 @@ scale = Vector2(0.99999976, 0.99999976)
 tile_map_data = PackedByteArray("AAD7////AwAAAAEAAAAAAP//AwAAAAEAAAD6/wUAAwABAAEAAAD7/wUAAwACAAEAAAD6/wQAAwADAAAAAAD7/wQAAwAEAAAAAAD5/wUAAwAAAAAAAGD8/wUAAwAAAAAAAFD7/wYAAwABAAAAADD6/wYAAwACAAAAADA=")
 tile_set = SubResource("TileSet_0kj74")
 
-[node name="Player" parent="." unique_id=2048675681 instance=ExtResource("3_pih52")]
+[node name="Player" parent="." unique_id=2048675681 groups=["jugador"] instance=ExtResource("3_pih52")]
 position = Vector2(-217.59998, 106.4)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2083561538]
@@ -151,5 +152,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Noticias" parent="." unique_id=1834689239 instance=ExtResource("10_v8jmr")]
+position = Vector2(16.400024, 0)
+scale = Vector2(0.99999994, 0.99999994)
+punto_id = "noticias"
+
+[node name="Folletos" parent="." unique_id=1713352927 instance=ExtResource("10_v8jmr")]
+position = Vector2(-145.2, 172.40001)
+scale = Vector2(0.99999994, 0.99999994)
+tipo = "folleto"
+punto_id = "folletos"
+
+[node name="Carteles" parent="." unique_id=2053327511 instance=ExtResource("10_v8jmr")]
+position = Vector2(-144.79999, 1.9999999)
+punto_id = "carteles"
 
 [editable path="Puerta"]
