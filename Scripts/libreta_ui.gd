@@ -17,10 +17,18 @@ var pagina_izq: VBoxContainer
 var pagina_der: VBoxContainer
 var detalle: RichTextLabel
 var boton_eliminar: Button
+var flecha_arriba: Button
+var flecha_abajo: Button
 var seleccion_id := ""
+var linea_actual := 0                    # primera línea visible del texto de la derecha
+const FILAS_TEXTO := 7                   # renglones disponibles para el texto
+const TAM_TEXTO := 7                     # tamaño de letra del texto (cabe mejor en el renglón)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Por encima del diálogo (capa 1), que tiene un Control a pantalla completa
+	# y se "comería" los clics; por debajo del PanelAmpliado (capa 10).
+	layer = 5
 	visible = false
 	Global.libreta_abierta = false
 
@@ -28,6 +36,7 @@ func _ready() -> void:
 	_crear_oscuro()
 	_crear_detalle()
 	_crear_boton_eliminar()
+	_crear_flechas()
 
 	Libreta.libreta_cambio.connect(_refrescar)
 	_refrescar()
@@ -75,7 +84,7 @@ func _acomodar_paginas() -> void:
 	pagina_izq.clip_contents = true
 
 	pagina_der.position = Vector2(155, FILA * 3)      # debajo del marcador
-	pagina_der.size = Vector2(104, FILA * 7)
+	pagina_der.size = Vector2(92, FILA * FILAS_TEXTO)
 	pagina_der.add_theme_constant_override("separation", 0)
 	pagina_der.clip_contents = true
 
@@ -94,11 +103,14 @@ func _crear_detalle() -> void:
 	detalle = RichTextLabel.new()
 	detalle.bbcode_enabled = true
 	detalle.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	detalle.scroll_active = true
-	detalle.add_theme_font_size_override("normal_font_size", 8)
-	detalle.add_theme_font_size_override("bold_font_size", 8)
+	# Sin scroll por píxeles (cortaba las letras con los renglones):
+	# el texto avanza de a una línea completa con la rueda o las flechitas.
+	detalle.scroll_active = false
+	detalle.add_theme_font_size_override("normal_font_size", TAM_TEXTO)
+	detalle.add_theme_font_size_override("bold_font_size", TAM_TEXTO)
 	detalle.add_theme_color_override("default_color", TINTA)
 	detalle.add_theme_constant_override("line_separation", _separacion_para_renglon())
+	detalle.gui_input.connect(_rueda_en_texto)
 	pagina_der.add_child(detalle)
 
 
@@ -107,7 +119,7 @@ func _separacion_para_renglon() -> int:
 	# para que cada línea caiga justo en un renglón (16 px).
 	var medidor := RichTextLabel.new()
 	medidor.size = Vector2(200, 100)
-	medidor.add_theme_font_size_override("normal_font_size", 8)
+	medidor.add_theme_font_size_override("normal_font_size", TAM_TEXTO)
 	medidor.text = "A\nA\nA\nA"
 	add_child(medidor)
 	var paso := medidor.get_content_height() / 4.0
@@ -121,25 +133,57 @@ func _crear_boton_eliminar() -> void:
 	boton_eliminar = Button.new()
 	boton_eliminar.text = "Eliminar"
 	boton_eliminar.focus_mode = Control.FOCUS_NONE
-	boton_eliminar.position = Vector2(155, FILA * 10 + 1)
-	boton_eliminar.size = Vector2(60, FILA - 2)
-	boton_eliminar.add_theme_font_size_override("font_size", 8)
+	boton_eliminar.clip_text = true
+	boton_eliminar.custom_minimum_size = Vector2(46, 14)
+	boton_eliminar.size = Vector2(46, 14)
+	boton_eliminar.position = Vector2(212, 161)       # dentro de la hoja derecha, sobre el último renglón
+	boton_eliminar.add_theme_font_size_override("font_size", 7)
 	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
 		boton_eliminar.add_theme_color_override(c, Color.WHITE)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = ROJO
-	normal.set_corner_radius_all(2)
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("c94f5d")
-	var presionado := normal.duplicate() as StyleBoxFlat
-	presionado.bg_color = Color("8e2c38")
+	var normal := _estilo_boton(ROJO)
 	boton_eliminar.add_theme_stylebox_override("normal", normal)
-	boton_eliminar.add_theme_stylebox_override("hover", hover)
-	boton_eliminar.add_theme_stylebox_override("pressed", presionado)
+	boton_eliminar.add_theme_stylebox_override("hover", _estilo_boton(Color("c94f5d")))
+	boton_eliminar.add_theme_stylebox_override("pressed", _estilo_boton(Color("8e2c38")))
 	boton_eliminar.add_theme_stylebox_override("focus", normal)
 	boton_eliminar.pressed.connect(_eliminar_seleccion)
 	boton_eliminar.visible = false
 	pagina_izq.get_parent().add_child(boton_eliminar)
+
+
+func _estilo_boton(color: Color) -> StyleBoxFlat:
+	var e := StyleBoxFlat.new()
+	e.bg_color = color
+	e.set_corner_radius_all(2)
+	e.content_margin_left = 3
+	e.content_margin_right = 3
+	e.content_margin_top = 0
+	e.content_margin_bottom = 0
+	return e
+
+
+func _crear_flechas() -> void:
+	flecha_arriba = _crear_flecha(true, Vector2(249, FILA * 3))
+	flecha_abajo = _crear_flecha(false, Vector2(249, FILA * 3 + FILA * FILAS_TEXTO - 12))
+
+
+func _crear_flecha(hacia_arriba: bool, pos: Vector2) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(12, 12)
+	b.size = Vector2(12, 12)
+	b.position = pos
+	var vacio := StyleBoxEmpty.new()
+	for estado in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(estado, vacio)
+	var tri := Polygon2D.new()
+	tri.color = TINTA
+	tri.polygon = PackedVector2Array([Vector2(2, 9), Vector2(10, 9), Vector2(6, 3)]) if hacia_arriba \
+		else PackedVector2Array([Vector2(2, 3), Vector2(10, 3), Vector2(6, 9)])
+	b.add_child(tri)
+	b.pressed.connect(_desplazar.bind(-1 if hacia_arriba else 1))
+	b.visible = false
+	pagina_izq.get_parent().add_child(b)
+	return b
 
 
 # ---------- entrada ----------
@@ -205,16 +249,45 @@ func _refrescar() -> void:
 func _actualizar_detalle() -> void:
 	detalle.text = ""
 	boton_eliminar.visible = false
+	flecha_arriba.visible = false
+	flecha_abajo.visible = false
 	if seleccion_id == "":
 		return
 	for it in Libreta.items:
 		if it.id == seleccion_id:
 			# El valor del dato nunca se muestra
 			detalle.text = "[b]%s[/b]\n%s" % [it.titulo, it.texto]
-			detalle.scroll_to_line(0)
+			linea_actual = 0
 			# Una vez cerrada la misión 1, los datos ya no se pueden eliminar
 			boton_eliminar.visible = not Libreta.mision_1_cerrada
+			_aplicar_desplazamiento()
 			return
+
+
+func _max_linea() -> int:
+	return maxi(detalle.get_line_count() - FILAS_TEXTO, 0)
+
+
+func _desplazar(pasos: int) -> void:
+	linea_actual = clampi(linea_actual + pasos, 0, _max_linea())
+	_aplicar_desplazamiento()
+
+
+func _aplicar_desplazamiento() -> void:
+	detalle.scroll_to_line(linea_actual)
+	var maximo := _max_linea()
+	flecha_arriba.visible = seleccion_id != "" and linea_actual > 0
+	flecha_abajo.visible = seleccion_id != "" and linea_actual < maximo
+
+
+func _rueda_en_texto(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_desplazar(-1)
+			detalle.accept_event()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_desplazar(1)
+			detalle.accept_event()
 
 
 func _crear_fila(it: ItemInfo) -> Button:
@@ -222,6 +295,7 @@ func _crear_fila(it: ItemInfo) -> Button:
 	b.text = it.titulo
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, FILA)
 	b.add_theme_font_size_override("font_size", 8)
@@ -253,5 +327,3 @@ func _eliminar_seleccion() -> void:
 		return
 	# quitar() emite libreta_cambio y la libreta se redibuja sola
 	Libreta.quitar(seleccion_id)
-	
-	
