@@ -166,6 +166,7 @@ punto_id = "folletos"
 
 [node name="Carteles" parent="." unique_id=2053327511 instance=ExtResource("10_v8jmr")]
 position = Vector2(-144.79999, 1.9999999)
+tipo = "cartel"
 punto_id = "carteles"
 
 [editable path="Puerta"]
