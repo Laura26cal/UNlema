@@ -114,6 +114,12 @@ var pregunta_actual: int = 0
 var puntuacion_total: int = 0
 var respuestas_poco_satisfactorias: int = 0
 
+# Indica si el jugador ya aprobó la entrevista.
+var entrevista_aprobada: bool = false
+
+# Identifica cuándo se está mostrando el diálogo del resultado.
+var dialogo_resultado_entrevista: bool = false
+
 func _ready() -> void:
 	dialogue_panel.hide()
 	
@@ -185,17 +191,38 @@ func finalizar_dialogo() -> void:
 	dialogue_active = false
 	dialogue_panel.hide()
 
-	# Comprobar si el diálogo que acaba de terminar
-	# pertenece al entrevistador.
+	# Si acaba de terminar el diálogo con el resultado
+	# de la entrevista, simplemente devolver el movimiento.
+	if dialogo_resultado_entrevista:
+		dialogo_resultado_entrevista = false
+
+		player_state_machine.change_to(
+			player_state_machine.default_state.name
+		)
+
+		current_npc = null
+		return
+
+	# Comprobar si el diálogo pertenece al entrevistador.
 	if start_interview_dialog != null and current_npc != null and current_npc.nombre_npc == "Entrevistador":
+
+		# Si ya aprobó, no volver a ofrecer la entrevista.
+		if entrevista_aprobada:
+			player_state_machine.change_to(
+				player_state_machine.default_state.name
+			)
+
+			current_npc = null
+			return
+
 		start_interview_dialog.title = "Entrevista laboral"
 		start_interview_dialog.dialog_text = "¿Desea comenzar la entrevista?"
 		start_interview_dialog.ok_button_text = "Aceptar"
 		start_interview_dialog.cancel_button_text = "Rechazar"
-		
+
 		opcion_seleccionada = "aceptar"
 		esperar_soltar_e = true
-		
+
 		start_interview_dialog.popup_centered()
 		start_interview_dialog.get_ok_button().grab_focus()
 		return
@@ -328,6 +355,36 @@ func finalizar_entrevista() -> void:
 
 	entrevista_ui.cerrar_entrevista()
 
-	player_state_machine.change_to(
-		player_state_machine.default_state.name
-	)
+	var mensajes_resultado: Array[String] = []
+
+	if puntuacion_total >= 7:
+
+		# El jugador aprobó la entrevista.
+		entrevista_aprobada = true
+
+		mensajes_resultado = [
+			"¡Excelente trabajo! Has demostrado tener las habilidades y la actitud que buscamos."
+		]
+
+	else:
+
+		# El jugador no aprobó la entrevista.
+		mensajes_resultado = [
+			"Lo lamentamos, pero creemos que todavía no cumples con el perfil que buscamos para este puesto.",
+			"Te recomendamos seguir fortaleciendo tus habilidades y prepararte mejor para futuras oportunidades.",
+			"¡Inténtalo de nuevo!"
+		]
+
+	# Mostrar el resultado mediante el sistema de diálogos existente.
+	dialogo_resultado_entrevista = true
+	dialogue_lines = mensajes_resultado
+	dialogue_index = 0
+	dialogue_active = true
+
+	name_label.text = "Entrevistador"
+	continue_label.text = "Presiona E para continuar"
+
+	player_state_machine.change_to("Interactuar")
+
+	dialogue_panel.show()
+	mostrar_dialogo()
