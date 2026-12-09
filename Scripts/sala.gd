@@ -130,6 +130,7 @@ func _ready() -> void:
 	if entrevista_ui != null:
 		entrevista_ui.respuesta_confirmada.connect(_on_respuesta_confirmada)
 		entrevista_ui.continuar_solicitado.connect(_on_continuar_entrevista)
+		entrevista_ui.iniciar_minijuego_respiracion.connect(_on_iniciar_minijuego_respiracion)
 
 	# Buscar todos los NPC de esta escena y conectar sus señales.
 	var npcs = get_tree().get_nodes_in_group("npcs")
@@ -388,3 +389,6 @@ func finalizar_entrevista() -> void:
 
 	dialogue_panel.show()
 	mostrar_dialogo()
+
+func _on_iniciar_minijuego_respiracion() -> void:
+	print("El jugador quiere iniciar el minijuego de respiración.")

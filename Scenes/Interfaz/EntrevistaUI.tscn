@@ -13,6 +13,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="RespirarButton" type="Button" parent="InterviewPanel" unique_id=248309135]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 0
+offset_left = 498.247
+offset_top = 321.5457
+offset_right = 598.247
+offset_bottom = 352.5457
+text = "Respirar"
+
 [node name="CenterContainer" type="CenterContainer" parent="InterviewPanel" unique_id=1455050769]
 layout_mode = 1
 anchors_preset = 15

@@ -7,6 +7,7 @@ signal respuesta_confirmada(
 )
 
 signal continuar_solicitado
+signal iniciar_minijuego_respiracion
 
 @onready var score_label: Label = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header/ScoreLabel
 @onready var answers_grid: GridContainer = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid
@@ -19,6 +20,8 @@ var esperando_continuar: bool = false
 @onready var progress_label: Label = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header/ProgressLabel
 @onready var question_label: RichTextLabel = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/QuestionPanel/QuestionLabel
 @onready var instructions_label: Label = $InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/InstructionsLabel
+
+@onready var respirar_button: Button = $InterviewPanel/RespirarButton
 
 @onready var answer_buttons: Array[Button] = [
 	$InterviewPanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnswersGrid/AnswerA,
@@ -41,6 +44,7 @@ var current_question: Dictionary = {}
 
 func _ready() -> void:
 	interview_panel.hide()
+	respirar_button.pressed.connect(_on_respirar_button_pressed)
 
 	for i in range(answer_buttons.size()):
 		answer_buttons[i].pressed.connect(_on_answer_clicked.bind(i))
@@ -180,7 +184,7 @@ func actualizar_puntuacion(puntos: int, ultima_puntuacion: int) -> void:
 		score_label.add_theme_color_override("font_color", Color.RED)
 		
 func reiniciar_puntuacion() -> void:
-	score_label.text = "0/6"
+	score_label.text = "0/10"
 	score_label.add_theme_color_override("font_color", Color.BLACK)
 
 func mostrar_retroalimentacion(mensaje: String) -> void:
@@ -192,3 +196,6 @@ func mostrar_retroalimentacion(mensaje: String) -> void:
 	instructions_label.text = "Presiona E para continuar"
 
 	esperando_retroalimentacion = true
+
+func _on_respirar_button_pressed() -> void:
+	iniciar_minijuego_respiracion.emit()

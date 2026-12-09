@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bqipuiqo0hesf"]
 
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_nfwbf"]
-[ext_resource type="Texture2D" uid="uid://bwsld6a66txjg" path="res://Assets/Entorno/tilesets/tileset casa.png" id="2_j7iiw"]
+[ext_resource type="Texture2D" uid="uid://dd6d0pl6w1dt5" path="res://Assets/Entorno/tilesets/tilesetBases.png" id="2_j7iiw"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_b5lkn"]
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_q55ij"]
 [ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_hppxq"]
