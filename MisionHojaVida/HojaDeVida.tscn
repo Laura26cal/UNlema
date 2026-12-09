@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://bsth5p41bodwx"]
+
+[ext_resource type="Texture2D" uid="uid://ba4yyrom5jpnk" path="res://MisionHojaVida/HojaDeVida_1.png" id="1_7sn81"]
+[ext_resource type="Script" uid="uid://cf15ke0gr6nfh" path="res://MisionHojaVida/hoja_de_vida.gd" id="1_ewjhh"]
+[ext_resource type="Texture2D" uid="uid://8cff3sf8rxje" path="res://MisionHojaVida/fotoperfil1.png" id="3_xwgfj"]
+
+[node name="Control" type="Control" unique_id=1286774016]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_right = -176.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ewjhh")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1783503687]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7sn81")
+stretch_mode = 5
+
+[node name="NombreJugadorLabel" type="Label" parent="." unique_id=988427040]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 20.0
+offset_right = 433.0
+offset_bottom = 43.0
+text = "Nombre jugador"
+
+[node name="PanelFichas" type="VBoxContainer" parent="." unique_id=2051800479]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 50.0
+offset_right = 664.75
+offset_bottom = 121.25
+scale = Vector2(0.8, 0.8)
+
+[node name="EstadoLabel" type="Label" parent="PanelFichas" unique_id=503371626]
+layout_mode = 2
+
+[node name="ListaFichas" type="VBoxContainer" parent="PanelFichas" unique_id=1221288858]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AnuncioFinalLabel" type="Label" parent="." unique_id=819517947]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 16.0
+offset_right = 758.0
+offset_bottom = 114.0
+text = "Misión Completada, 
+
+Buen trabajo"
+
+[node name="ZonasHoja" type="Control" parent="." unique_id=546759030]
+anchors_preset = 0
+offset_left = 191.0
+offset_top = -18.0
+offset_right = 231.0
+offset_bottom = 22.0
+
+[node name="Perfil" type="Label" parent="ZonasHoja" unique_id=332971959]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 63.0
+offset_right = 156.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.08627451, 0.2, 0.19215687, 1)
+text = "Perfil"
+
+[node name="PerfilContenido" type="Label" parent="ZonasHoja" unique_id=744886791]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 90.0
+offset_right = 255.0
+offset_bottom = 135.0
+
+[node name="ProyectosLabel" type="Label" parent="ZonasHoja" unique_id=1613905452]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 135.0
+offset_right = 242.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0.08627451, 0.2, 0.19215687, 1)
+text = "Proyectos"
+
+[node name="SemilleroLabel" type="Label" parent="ZonasHoja" unique_id=248826373]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 162.0
+offset_right = 255.0
+offset_bottom = 189.0
+
+[node name="AuxiliarLabel" type="Label" parent="ZonasHoja" unique_id=1373015878]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 198.0
+offset_right = 255.0
+offset_bottom = 225.0
+
+[node name="CongresosLabel" type="Label" parent="ZonasHoja" unique_id=1898812876]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 234.0
+offset_right = 255.0
+offset_bottom = 261.0
+
+[node name="EstudiosLabel" type="Label" parent="ZonasHoja" unique_id=382212625]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 261.0
+offset_right = 170.0
+offset_bottom = 284.0
+theme_override_colors/font_color = Color(0.08627451, 0.2, 0.19215687, 1)
+text = "Estudio"
+
+[node name="EstudiosContenidoLabel" type="Label" parent="ZonasHoja" unique_id=1299623070]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 288.0
+offset_right = 255.0
+offset_bottom = 315.0
+
+[node name="ExperienciaLabel" type="Label" parent="ZonasHoja" unique_id=1906773922]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 315.0
+offset_right = 199.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.08627451, 0.2, 0.19215687, 1)
+text = "Exp laboral"
+
+[node name="ExperienciaContenidoLabel" type="Label" parent="ZonasHoja" unique_id=1793191526]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 342.0
+offset_right = 254.0
+offset_bottom = 369.0
+
+[node name="IdiomasLabel" type="Label" parent="ZonasHoja" unique_id=1029217162]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 183.0
+offset_right = 84.0
+offset_bottom = 206.0
+text = "Idiomas"
+
+[node name="HabilidadesLabel" type="Label" parent="ZonasHoja" unique_id=875905586]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 235.0
+offset_right = 92.0
+offset_bottom = 258.0
+text = "Habilidades"
+
+[node name="CuadroIdioma1" type="ColorRect" parent="ZonasHoja" unique_id=1466579257]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 207.0
+offset_right = 12.0
+offset_bottom = 216.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma2" type="ColorRect" parent="ZonasHoja" unique_id=1340274145]
+visible = false
+layout_mode = 0
+offset_left = 21.0
+offset_top = 207.0
+offset_right = 30.0
+offset_bottom = 216.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma3" type="ColorRect" parent="ZonasHoja" unique_id=1722642247]
+visible = false
+layout_mode = 0
+offset_left = 39.0
+offset_top = 207.0
+offset_right = 48.0
+offset_bottom = 216.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma4" type="ColorRect" parent="ZonasHoja" unique_id=2039824237]
+visible = false
+layout_mode = 0
+offset_left = 57.0
+offset_top = 207.0
+offset_right = 66.0
+offset_bottom = 216.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma5" type="ColorRect" parent="ZonasHoja" unique_id=1901070131]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 225.0
+offset_right = 12.0
+offset_bottom = 234.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma6" type="ColorRect" parent="ZonasHoja" unique_id=1810637009]
+visible = false
+layout_mode = 0
+offset_left = 21.0
+offset_top = 225.0
+offset_right = 30.0
+offset_bottom = 234.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma7" type="ColorRect" parent="ZonasHoja" unique_id=2041772163]
+visible = false
+layout_mode = 0
+offset_left = 39.0
+offset_top = 225.0
+offset_right = 48.0
+offset_bottom = 234.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="CuadroIdioma8" type="ColorRect" parent="ZonasHoja" unique_id=77536360]
+visible = false
+layout_mode = 0
+offset_left = 57.0
+offset_top = 225.0
+offset_right = 66.0
+offset_bottom = 234.0
+color = Color(0.43137255, 0.7764706, 0.72156864, 1)
+
+[node name="HabilidadRecuadro1" type="Label" parent="ZonasHoja" unique_id=647278049]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 261.0
+offset_right = 182.99998
+offset_bottom = 284.0
+
+[node name="HabilidadRecuadro2" type="Label" parent="ZonasHoja" unique_id=1481822209]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 279.0
+offset_right = 182.99998
+offset_bottom = 302.0
+
+[node name="HabilidadRecuadro3" type="Label" parent="ZonasHoja" unique_id=1037824739]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 297.0
+offset_right = 182.99998
+offset_bottom = 320.0
+
+[node name="HabilidadRecuadro4" type="Label" parent="ZonasHoja" unique_id=1221618638]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 315.0
+offset_right = 183.99998
+offset_bottom = 338.0
+
+[node name="correo" type="Label" parent="ZonasHoja" unique_id=1527591098]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 133.0
+offset_right = 84.0
+offset_bottom = 147.0
+theme_override_font_sizes/font_size = 8
+
+[node name="tel" type="Label" parent="ZonasHoja" unique_id=623224468]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 152.0
+offset_right = 83.0
+offset_bottom = 166.0
+theme_override_font_sizes/font_size = 8
+
+[node name="nacionalidad" type="Label" parent="ZonasHoja" unique_id=1120296553]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 169.0
+offset_right = 84.0
+offset_bottom = 183.0
+theme_override_font_sizes/font_size = 8
+
+[node name="FotoPerfilRect" type="TextureRect" parent="ZonasHoja" unique_id=1535009286]
+texture_filter = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 36.0
+offset_right = 75.0
+offset_bottom = 108.0
+texture = ExtResource("3_xwgfj")
+expand_mode = 1
