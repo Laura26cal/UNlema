@@ -8,6 +8,10 @@ extends CanvasLayer
 # por eso el texto de la derecha empieza en y=48.
 
 const FILA := 16
+# Qué tan grande se ve la libreta en pantalla (1.0 = tamaño original del dibujo).
+# 1.5 se ve nítido en la ventana de 1280x720 (cada píxel del dibujo ocupa 3 píxeles de pantalla)
+# y todavía cabe completa en la pantalla de 640x360. Más de 1.7 ya no cabe con el texto de abajo.
+const ESCALA := 1.5
 const TINTA := Color("3b2218")          # café oscuro, como los renglones
 const TINTA_SUAVE := Color("3b2218", 0.55)
 const RESALTE := Color("ac3232", 0.22)  # rojo de la portada, transparente
@@ -16,9 +20,10 @@ const ROJO := Color("ac3232")
 var pagina_izq: VBoxContainer
 var pagina_der: VBoxContainer
 var detalle: RichTextLabel
-var boton_eliminar: Button
-var flecha_arriba: Button
-var flecha_abajo: Button
+var boton_eliminar: Control
+var flecha_arriba: Control
+var flecha_abajo: Control
+var boton_cerrar: Control
 var seleccion_id := ""
 var linea_actual := 0                    # primera línea visible del texto de la derecha
 const FILAS_TEXTO := 7                   # renglones disponibles para el texto
@@ -33,10 +38,13 @@ func _ready() -> void:
 	Global.libreta_abierta = false
 
 	_preparar_paginas()
+	_agrandar()
 	_crear_oscuro()
 	_crear_detalle()
 	_crear_boton_eliminar()
 	_crear_flechas()
+	_crear_boton_cerrar()
+	_crear_pista_salida()
 
 	Libreta.libreta_cambio.connect(_refrescar)
 	_refrescar()
@@ -74,6 +82,17 @@ func _preparar_paginas() -> void:
 		pagina_der.name = "PaginaDer"
 		fondo.add_child(pagina_der)
 	_acomodar_paginas()
+
+
+func _agrandar() -> void:
+	# Escala todo el cuaderno (dibujo, textos y botones) desde su centro,
+	# así sigue centrado en la pantalla.
+	var fondo := pagina_izq.get_parent() as Control
+	fondo.pivot_offset = Vector2(150, 95)        # centro del dibujo de 300x190
+	fondo.scale = Vector2(ESCALA, ESCALA)
+	# El libro ocupa x 16..272 dentro del dibujo (su centro es 144, no 150):
+	# lo desplazamos para que quede justo en el centro de la pantalla.
+	fondo.position.x += (150.0 - 144.0) * ESCALA
 
 
 func _acomodar_paginas() -> void:
@@ -129,61 +148,93 @@ func _separacion_para_renglon() -> int:
 	return clampi(FILA - roundi(paso), -4, 8)
 
 
+# Los botones de la libreta se DIBUJAN a mano (Control + draw) en vez de usar Button:
+# así su tamaño es exactamente el que se indica y nunca se salen de la hoja.
+
 func _crear_boton_eliminar() -> void:
-	boton_eliminar = Button.new()
-	boton_eliminar.text = "Eliminar"
-	boton_eliminar.focus_mode = Control.FOCUS_NONE
-	boton_eliminar.clip_text = true
-	boton_eliminar.custom_minimum_size = Vector2(46, 14)
-	boton_eliminar.size = Vector2(46, 14)
-	boton_eliminar.position = Vector2(212, 161)       # dentro de la hoja derecha, sobre el último renglón
-	boton_eliminar.add_theme_font_size_override("font_size", 7)
-	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
-		boton_eliminar.add_theme_color_override(c, Color.WHITE)
-	var normal := _estilo_boton(ROJO)
-	boton_eliminar.add_theme_stylebox_override("normal", normal)
-	boton_eliminar.add_theme_stylebox_override("hover", _estilo_boton(Color("c94f5d")))
-	boton_eliminar.add_theme_stylebox_override("pressed", _estilo_boton(Color("8e2c38")))
-	boton_eliminar.add_theme_stylebox_override("focus", normal)
-	boton_eliminar.pressed.connect(_eliminar_seleccion)
+	# Dentro de la hoja derecha (el papel llega hasta y=174), sobre el último renglón
+	boton_eliminar = _crear_boton_dibujado(Vector2(212, 160), Vector2(46, 13), _dibujar_eliminar, _eliminar_seleccion)
 	boton_eliminar.visible = false
-	pagina_izq.get_parent().add_child(boton_eliminar)
-
-
-func _estilo_boton(color: Color) -> StyleBoxFlat:
-	var e := StyleBoxFlat.new()
-	e.bg_color = color
-	e.set_corner_radius_all(2)
-	e.content_margin_left = 3
-	e.content_margin_right = 3
-	e.content_margin_top = 0
-	e.content_margin_bottom = 0
-	return e
 
 
 func _crear_flechas() -> void:
-	flecha_arriba = _crear_flecha(true, Vector2(249, FILA * 3))
-	flecha_abajo = _crear_flecha(false, Vector2(249, FILA * 3 + FILA * FILAS_TEXTO - 12))
+	flecha_arriba = _crear_boton_dibujado(Vector2(249, FILA * 3), Vector2(12, 12), _dibujar_flecha.bind(true), _desplazar.bind(-1))
+	flecha_abajo = _crear_boton_dibujado(Vector2(249, FILA * 3 + FILA * FILAS_TEXTO - 12), Vector2(12, 12), _dibujar_flecha.bind(false), _desplazar.bind(1))
+	flecha_arriba.visible = false
+	flecha_abajo.visible = false
 
 
-func _crear_flecha(hacia_arriba: bool, pos: Vector2) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(12, 12)
-	b.size = Vector2(12, 12)
-	b.position = pos
-	var vacio := StyleBoxEmpty.new()
-	for estado in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(estado, vacio)
-	var tri := Polygon2D.new()
-	tri.color = TINTA
-	tri.polygon = PackedVector2Array([Vector2(2, 9), Vector2(10, 9), Vector2(6, 3)]) if hacia_arriba \
+func _crear_boton_cerrar() -> void:
+	# La X: esquina superior derecha de la hoja derecha (zona vacía del papel)
+	boton_cerrar = _crear_boton_dibujado(Vector2(247, 18), Vector2(11, 11), _dibujar_cerrar, _alternar)
+
+
+func _crear_pista_salida() -> void:
+	# Debajo del cuaderno, sobre el fondo oscuro del juego
+	var pista := Label.new()
+	pista.text = "Pulsa I para salir"
+	pista.position = Vector2(16, 188)             # centrada bajo el libro (x 16..272)
+	pista.size = Vector2(256, 14)
+	pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pista.add_theme_font_size_override("font_size", 8)
+	pista.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+	pista.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	pista.add_theme_constant_override("outline_size", 4)
+	pista.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pagina_izq.get_parent().add_child(pista)
+
+
+func _crear_boton_dibujado(pos: Vector2, tam: Vector2, dibujar: Callable, al_pulsar: Callable) -> Control:
+	var c := Control.new()
+	c.position = pos
+	c.size = tam
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	c.draw.connect(dibujar.bind(c))
+	c.mouse_entered.connect(c.queue_redraw)
+	c.mouse_exited.connect(c.queue_redraw)
+	c.gui_input.connect(_clic_en_boton.bind(al_pulsar))
+	pagina_izq.get_parent().add_child(c)
+	return c
+
+
+func _clic_en_boton(event: InputEvent, al_pulsar: Callable) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		al_pulsar.call()
+
+
+func _encima(c: Control) -> bool:
+	return Rect2(Vector2.ZERO, c.size).has_point(c.get_local_mouse_position())
+
+
+func _dibujar_eliminar(c: Control) -> void:
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color("c94f5d") if _encima(c) else ROJO
+	estilo.set_corner_radius_all(2)
+	c.draw_style_box(estilo, Rect2(Vector2.ZERO, c.size))
+	var fuente := c.get_theme_default_font()
+	var texto := "Eliminar"
+	var ancho := fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+	var ascenso := fuente.get_ascent(7)
+	var base := (c.size.y - (ascenso + fuente.get_descent(7))) / 2.0 + ascenso
+	c.draw_string(fuente, Vector2(roundf((c.size.x - ancho) / 2.0), roundf(base)), texto,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
+
+
+func _dibujar_flecha(c: Control, hacia_arriba: bool) -> void:
+	var color := ROJO if _encima(c) else TINTA
+	var pts := PackedVector2Array([Vector2(2, 9), Vector2(10, 9), Vector2(6, 3)]) if hacia_arriba \
 		else PackedVector2Array([Vector2(2, 3), Vector2(10, 3), Vector2(6, 9)])
-	b.add_child(tri)
-	b.pressed.connect(_desplazar.bind(-1 if hacia_arriba else 1))
-	b.visible = false
-	pagina_izq.get_parent().add_child(b)
-	return b
+	c.draw_colored_polygon(pts, color)
+
+
+func _dibujar_cerrar(c: Control) -> void:
+	var encima := _encima(c)
+	if encima:
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), RESALTE)
+	var color := ROJO if encima else TINTA
+	c.draw_line(Vector2(2, 2), Vector2(c.size.x - 2, c.size.y - 2), color, 2.0)
+	c.draw_line(Vector2(c.size.x - 2, 2), Vector2(2, c.size.y - 2), color, 2.0)
 
 
 # ---------- entrada ----------

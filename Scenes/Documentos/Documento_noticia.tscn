@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dpuv2mh4mcl35"]
+
+[ext_resource type="Texture2D" uid="uid://egdpd8uubabn" path="res://Assets/Interfaz/inversion.png" id="1_68v26"]
+[ext_resource type="Texture2D" uid="uid://cni65as3etvw1" path="res://Assets/Interfaz/proyecto.png" id="2_hb64v"]
+[ext_resource type="Texture2D" uid="uid://ddmkpx62gtgxh" path="res://Assets/Interfaz/PaginaDerecha.png" id="3_km3hc"]
+
+[node name="DocumentoNoticia" type="Control" unique_id=294805156]
+custom_minimum_size = Vector2(448, 224)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="inversion" type="TextureButton" parent="." unique_id=1455843024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_68v26")
+
+[node name="proyecto" type="TextureButton" parent="." unique_id=650150005]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_hb64v")
+
+[node name="obras" type="TextureButton" parent="." unique_id=11914034]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("3_km3hc")
