@@ -1,12 +1,12 @@
 [gd_resource type="TileSet" format=3 uid="uid://c2ogeg7qty3ys"]
 
-[ext_resource type="Texture2D" uid="uid://dd6d0pl6w1dt5" path="res://Assets/Entorno/tilesets/tilesetBases.png" id="2_g83lm"]
+[ext_resource type="Texture2D" uid="uid://dd6d0pl6w1dt5" path="res://Assets/Entorno/tilesets/tilesetBases.png" id="1_6xqcb"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_jfcxx"]
 tile_data = PackedInt32Array(0, 4, 0, 65536, 4, 1, 131072, 4, 1, 196608, 4, 1, 262144, 4, 1, 327680, 4, 1, 1, 65540, 0, 2, 65540, 0, 3, 65540, 0, 4, 65540, 0, 5, 65540, 0, 6, 65540, 0, 7, 65540, 0, 8, 65540, 0, 9, 131076, 0, 65545, 131076, 1, 131081, 131076, 1, 196617, 131076, 1)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_er4oo"]
-texture = ExtResource("2_g83lm")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8nqd"]
+texture = ExtResource("1_6xqcb")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -55,5 +55,5 @@ resource_local_to_scene = true
 resource_name = "TileBase"
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/2 = SubResource("TileSetAtlasSource_er4oo")
+sources/2 = SubResource("TileSetAtlasSource_u8nqd")
 pattern_0 = SubResource("TileMapPattern_jfcxx")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://s13uuh2a5xr8" path="res://Scripts/sala.gd" id="1_xeqcb"]
 [ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/TileBase.tres" id="2_ygkqs"]
 [ext_resource type="PackedScene" uid="uid://bfusjjvmogk41" path="res://Scenes/player.tscn" id="3_2tem0"]
+[ext_resource type="TileSet" uid="uid://c2ogeg7qty3ys" path="res://Assets/Entorno/tilesets/tilebase.tres" id="3_ygkqs"]
 [ext_resource type="PackedScene" uid="uid://bgyy8ls1ll46a" path="res://Scenes/Interfaz/Libreta.tscn" id="4_8bo3c"]
 [ext_resource type="PackedScene" uid="uid://bogv2v70l3xg" path="res://Scenes/Interfaz/BarraSospecha.tscn" id="5_lxiyy"]
 [ext_resource type="PackedScene" uid="uid://u3uohamsx4y" path="res://Scenes/Mapa/Puerta.tscn" id="6_45w0w"]
@@ -46,7 +47,7 @@ z_index = -6
 y_sort_enabled = true
 scale = Vector2(0.99999994, 0.99999994)
 tile_map_data = PackedByteArray("AAAVAAwAAgACAAEAAAABAAYAAgACAAEAAAABAAcAAgACAAEAAAABAAgAAgACAAEAAAABAAkAAgACAAEAAAABAAoAAgACAAEAAAABAAsAAgACAAEAAAABAAwAAgACAAEAAAABAA0AAgACAAEAAAACAAIAAgACAAMAAAACAA4AAgAAAAMAAAADAAIAAgABAAAAAAAEAAsAAgACAAMAAAAFAAsAAgABAAAAAAAFAA4AAgACAAMAAAAGAAsAAgABAAAAAAAGAA4AAgABAAIAAAAHAAsAAgAAAAMAAAAHAA4AAgABAAIAAAAIAA4AAgAAAAMAAAAKAAsAAgACAAMAAAALAAsAAgABAAAAAAALAA4AAgACAAMAAAAMAAsAAgABAAAAAAAMAA4AAgAAAAMAAAANAAsAAgAAAAMAAAAPAA4AAgACAAMAAAAQAAsAAgACAAMAAAAQAA4AAgABAAIAAAARAAsAAgABAAAAAAARAA4AAgABAAIAAAASAAsAAgABAAAAAAASAA4AAgABAAIAAAATAAsAAgABAAAAAAATAA4AAgABAAIAAAAUAAsAAgABAAAAAAAUAA4AAgABAAIAAAAVAAsAAgACAAAAAAAVAA0AAgACAAEAAAAVAA4AAgACAAIAAAABAA4AAgACAAUAAAAEAAIAAgAAAAYAAAAEAAMAAgAAAAEAAAAEAAQAAgAAAAEAAAAEAAUAAgAAAAEAAAAEAAYAAgAAAAEAAAAEAAcAAgAAAAEAAAAEAAgAAgAAAAQAAAABAAUAAgACAAEAAAA=")
-tile_set = ExtResource("2_ygkqs")
+tile_set = ExtResource("3_ygkqs")
 rendering_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=2048675681 instance=ExtResource("3_2tem0")]
