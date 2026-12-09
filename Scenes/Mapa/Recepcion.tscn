@@ -156,6 +156,7 @@ vertical_alignment = 1
 [node name="Noticias" parent="." unique_id=1834689239 instance=ExtResource("10_v8jmr")]
 position = Vector2(16.400024, 0)
 scale = Vector2(0.99999994, 0.99999994)
+tipo = "noticia"
 punto_id = "noticias"
 
 [node name="Folletos" parent="." unique_id=1713352927 instance=ExtResource("10_v8jmr")]
