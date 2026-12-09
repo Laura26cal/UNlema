@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0p5olklc3ta8"
-path="res://.godot/imported/tilesetBase.png-55b38796e050e02ebec5f84e48d3f407.ctex"
+uid="uid://rfvefojxfa5q"
+path="res://.godot/imported/Cumpleaños.png-a604a508be9ac62203890337c9737e67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Entorno/tilesets/tilesetBase.png"
-dest_files=["res://.godot/imported/tilesetBase.png-55b38796e050e02ebec5f84e48d3f407.ctex"]
+source_file="res://Assets/Interfaz/Cumpleaños.png"
+dest_files=["res://.godot/imported/Cumpleaños.png-a604a508be9ac62203890337c9737e67.ctex"]
 
 [params]
 

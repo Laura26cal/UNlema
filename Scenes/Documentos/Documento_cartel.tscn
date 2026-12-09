@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c68xnaxsxgcc6"]
+
+[ext_resource type="Texture2D" uid="uid://rfvefojxfa5q" path="res://Assets/Interfaz/Cumpleaños.png" id="1_7d1ot"]
+[ext_resource type="Texture2D" uid="uid://c7i362vycaw15" path="res://Assets/Interfaz/Mision.png" id="2_uhypv"]
+[ext_resource type="Texture2D" uid="uid://d1ujablh3sxwm" path="res://Assets/Interfaz/Valores.png" id="3_5avsh"]
+[ext_resource type="Texture2D" uid="uid://5egfh6mh1ahb" path="res://Assets/Interfaz/Venta.png" id="4_ibgfk"]
+[ext_resource type="Texture2D" uid="uid://cxi3naebhn25x" path="res://Assets/Interfaz/Tablero.png" id="5_ttn6q"]
+
+[node name="DocumentoCartel" type="Control" unique_id=294805156]
+custom_minimum_size = Vector2(448, 224)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="fondo" type="TextureRect" parent="." unique_id=368923265]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = ExtResource("5_ttn6q")
+
+[node name="cumpleanos" type="TextureButton" parent="." unique_id=1455843024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_7d1ot")
+
+[node name="mision" type="TextureButton" parent="." unique_id=650150005]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_uhypv")
+
+[node name="valores" type="TextureButton" parent="." unique_id=11914034]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("3_5avsh")
+
+[node name="bicicleta" type="TextureButton" parent="." unique_id=177700963]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("4_ibgfk")

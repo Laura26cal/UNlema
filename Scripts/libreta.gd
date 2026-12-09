@@ -1,48 +1,75 @@
-extends CanvasLayer
+extends Node
 
-const ANCHO_FILA := 102
-const ALTO_FILA := 48            # 3 renglones de 16 px
-const TAMANO_FUENTE := 8
-const ESPACIO_LINEAS := 6        # sube o baja si el texto no cae sobre las líneas
-const PISTAS_PAGINA_IZQ := 3     # las demás van a la página derecha
-const COLOR_TEXTO := Color("3b2a2a")
+signal item_agregado(item: ItemInfo)
+signal libreta_llena
+signal libreta_cambio
+signal mision_1_completada
 
-@onready var pagina_izq: VBoxContainer = $Fondo/PaginaIzq
-@onready var pagina_der: VBoxContainer = $Fondo/PaginaDer
+const PUNTOS_MISION_1 := ["carteles", "folletos", "noticias"]
 
-func _ready() -> void:
-	visible = false
-	pagina_izq.add_theme_constant_override("separation", 0)
-	pagina_der.add_theme_constant_override("separation", 0)
-	Global.libreta_cambiada.connect(_redibujar)
-	_redibujar()
+var max_espacios := 3      # misión 1: la libreta tiene 3 espacios (según el documento de mecánicas)
+var limite_activo := true
+var items: Array[ItemInfo] = []
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("libreta"):
-		visible = not visible
-		Global.libreta_abierta = visible
-		get_viewport().set_input_as_handled()
+var puntos_visitados: Array[String] = []
+var mision_1_cerrada := false
+var bonus_hoja_de_vida := 0
 
-func _redibujar() -> void:
-	for pagina in [pagina_izq, pagina_der]:
-		for hijo in pagina.get_children():
-			hijo.queue_free()
-	for i in Global.MAX_PISTAS:
-		var l := Label.new()
-		l.custom_minimum_size = Vector2(ANCHO_FILA, ALTO_FILA)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.clip_text = true
-		l.add_theme_font_size_override("font_size", TAMANO_FUENTE)
-		l.add_theme_constant_override("line_spacing", ESPACIO_LINEAS)
-		l.add_theme_color_override("font_color", COLOR_TEXTO)
-		if i < Global.pistas.size():
-			l.text = "%d. %s" % [i + 1, Global.pistas[i]["texto"]]
-		else:
-			l.text = "%d. (vacío)" % [i + 1]
-			l.modulate.a = 0.5
-		var pagina := pagina_izq if i < PISTAS_PAGINA_IZQ else pagina_der
-		pagina.add_child(l)
+func tiene(id: String) -> bool:
+	for it in items:
+		if it.id == id:
+			return true
+	return false
 
-func _input(event):
-	if event is InputEventKey and event.pressed and not event.is_echo() and event.keycode == KEY_P:
-		Global.agregar_pista("test", "Misión de la empresa", 2)
+func agregar(item: ItemInfo) -> bool:
+	if tiene(item.id):
+		return false
+	if limite_activo and items.size() >= max_espacios:
+		libreta_llena.emit()
+		return false
+	items.append(item)
+	item_agregado.emit(item)
+	libreta_cambio.emit()
+	return true
+
+func quitar(id: String) -> bool:
+	if mision_1_cerrada:
+		return false
+	for i in items.size():
+		if items[i].id == id:
+			items.remove_at(i)
+			libreta_cambio.emit()
+			return true
+	return false
+
+func items_de_tipo(tipos: Array) -> Array[ItemInfo]:
+	var r: Array[ItemInfo] = []
+	for it in items:
+		if it.tipo in tipos:
+			r.append(it)
+	return r
+
+func registrar_visita(punto: String) -> void:
+	if punto != "" and punto not in puntos_visitados:
+		puntos_visitados.append(punto)
+
+func mision_1_lista() -> bool:
+	for p in PUNTOS_MISION_1:
+		if p not in puntos_visitados:
+			return false
+	return true
+
+func cerrar_mision_1() -> void:
+	var total := 0
+	for it in items_de_tipo(["cartel", "folleto", "noticia"]):
+		total += it.valor
+	if total >= 6:
+		bonus_hoja_de_vida = 2
+	elif total >= 3:
+		bonus_hoja_de_vida = 1
+	else:
+		bonus_hoja_de_vida = 0
+	limite_activo = false
+	mision_1_cerrada = true
+	libreta_cambio.emit()
+	mision_1_completada.emit()

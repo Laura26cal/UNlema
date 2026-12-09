@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwsld6a66txjg"
-path="res://.godot/imported/tileset casa.png-00eb4b8e4ebcd954022a54bd49996612.ctex"
+uid="uid://cxi3naebhn25x"
+path="res://.godot/imported/Tablero.png-3e57ce7aaab62dd77f43585c39904ba0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Entorno/tilesets/tileset casa.png"
-dest_files=["res://.godot/imported/tileset casa.png-00eb4b8e4ebcd954022a54bd49996612.ctex"]
+source_file="res://Assets/Interfaz/Tablero.png"
+dest_files=["res://.godot/imported/Tablero.png-3e57ce7aaab62dd77f43585c39904ba0.ctex"]
 
 [params]
 

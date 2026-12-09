@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bgyy8ls1ll46a"]
 
-[ext_resource type="Script" uid="uid://vyxbci3m6e7f" path="res://Scripts/libreta.gd" id="1_l6jsr"]
+[ext_resource type="Script" uid="uid://bi82nohg2xdm7" path="res://Scripts/libreta_ui.gd" id="1_ise42"]
 [ext_resource type="Texture2D" uid="uid://cxbkwxphwufi5" path="res://Assets/Interfaz/libreta.png" id="2_6rg5t"]
 
 [node name="Libreta" type="CanvasLayer" unique_id=1231893705]
-script = ExtResource("1_l6jsr")
+script = ExtResource("1_ise42")
 
 [node name="Fondo" type="TextureRect" parent="." unique_id=478533415]
 anchors_preset = 8
